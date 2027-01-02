@@ -1,0 +1,36 @@
+# Maintainer: CryptBox Developers <dev@cryptbox.local>
+pkgname=cryptbox
+pkgver=1.4.0
+pkgrel=1
+pkgdesc="Open-source encrypted multi-account cloud storage powered by rclone (union + crypt + bisync)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/klevinkona/cryptbox"
+license=('MIT')
+depends=('rclone' 'fuse3' 'libx11' 'libxkbcommon' 'wayland' 'libgl')
+makedepends=('cargo' 'rust')
+optdepends=(
+  'libsecret: GNOME Keyring / Secret Service secret storage'
+  'libnotify: desktop sync notifications'
+  'python-nautilus: GNOME Files Smart Sync context menu'
+)
+source=("$pkgname-$pkgver.tar.gz::https://github.com/klevinkona/cryptbox/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$srcdir/$pkgname-$pkgver"
+  cargo build --release --locked
+}
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  install -Dm755 target/release/cryptbox "$pkgdir/usr/bin/cryptbox"
+  install -Dm644 packaging/cryptbox-daemon.service "$pkgdir/usr/lib/systemd/user/cryptbox-daemon.service"
+  install -Dm644 packaging/cryptbox-tray.service "$pkgdir/usr/lib/systemd/user/cryptbox-tray.service"
+  install -Dm644 packaging/cryptbox-relay.service "$pkgdir/usr/lib/systemd/user/cryptbox-relay.service"
+  install -Dm644 packaging/cryptbox.desktop "$pkgdir/usr/share/applications/cryptbox.desktop"
+  install -Dm644 packaging/cryptbox-tray.desktop "$pkgdir/etc/xdg/autostart/cryptbox-tray.desktop"
+  install -Dm644 packaging/cryptbox.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/cryptbox.svg"
+  install -Dm644 packaging/cryptbox-256.png "$pkgdir/usr/share/pixmaps/cryptbox.png"
+  install -Dm644 packaging/cryptbox_nautilus.py "$pkgdir/usr/share/nautilus-python/extensions/cryptbox_nautilus.py"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

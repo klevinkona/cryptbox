@@ -1,0 +1,30 @@
+# Build artifacts
+/target/
+**/target/
+/android/jni-bridge/Cargo.lock
+
+# Secrets & local configs
+*.keystore
+*.jks
+*.cryptbox
+*.cbshare
+*.cbshare.html
+rclone.conf
+
+# Built packages & archives
+*.deb
+*.exe
+*.apk
+*.zip
+*.tar.gz
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+__pycache__/
+*.pyc
+
+# Graphify local knowledge graph
+graphify-out/

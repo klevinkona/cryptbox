@@ -1,0 +1,15 @@
+[Unit]
+Description=CryptBox Encrypted Multi-Account Cloud Sync Daemon
+After=graphical-session.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+WatchdogSec=60
+ExecStart=/usr/bin/cryptbox daemon
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target default.target

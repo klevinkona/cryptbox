@@ -1,0 +1,13 @@
+[Unit]
+Description=CryptBox Zero-Knowledge WAN Push Relay Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/cryptbox relay-server --bind 0.0.0.0:8787
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

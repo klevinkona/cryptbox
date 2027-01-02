@@ -1,0 +1,13 @@
+[Unit]
+Description=CryptBox System Tray Indicator
+PartOf=graphical-session.target
+After=graphical-session.target cryptbox-daemon.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/cryptbox tray
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

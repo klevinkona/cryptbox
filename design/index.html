@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CryptBox — Design Mockups</title>
+  <style>
+    :root {
+      --bg: #12151C;
+      --surface: #1B2130;
+      --border: #2A3245;
+      --text: #E5E9F0;
+      --muted: #94A3B8;
+      --accent: #38BDF8;
+      --emerald: #34D399;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 40%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+
+    .card-desc {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .full-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .full-link:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent);
+    }
+
+    .img-wrap {
+      padding: 14px;
+      background: #0F131C;
+    }
+
+    .mockup-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      cursor: zoom-in;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .mockup-img:hover {
+      opacity: 0.95;
+    }
+
+    .hint {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(8, 10, 15, 0.94);
+      padding: 20px;
+      backdrop-filter: blur(6px);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-bar {
+      width: 100%;
+      max-width: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .lightbox-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lightbox-scroll {
+      max-width: 100%;
+      max-height: calc(100vh - 96px);
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 10px;
+    }
+
+    .lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 100px);
+      border-radius: 10px;
+      cursor: zoom-out;
+    }
+
+    .lightbox img.actual-size {
+      max-width: none;
+      max-height: none;
+      cursor: zoom-out;
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding: 36px 28px 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>CryptBox Design Mockups</h1>
+        <p class="subtitle">Encrypted multi-account cloud sync — tap or click any mockup to zoom in.</p>
+      </div>
+      <span class="badge">Ready for Review</span>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">1. App Icon &amp; System Tray States</h2>
+            <p class="card-desc">Sapphire-to-cyan isometric vault cube icon plus Up to Date, Syncing, Paused, and Error tray badges.</p>
+          </div>
+          <a class="full-link" href="mockup-icon.jpg" target="_blank" rel="noopener">Open Full Size</a>
+        </div>
+        <div class="img-wrap">
+          <img class="mockup-img" src="mockup-icon.jpg" alt="CryptBox App Icon and System Tray States" data-title="App Icon &amp; System Tray States" />
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">2. Desktop GUI — Dashboard &amp; Pooled Storage</h2>
+            <p class="card-desc">Sync status hero card, combined encrypted storage bar with 2×2 account breakdown, and recent activity.</p>
+          </div>
+          <a class="full-link" href="mockup-dashboard.jpg" target="_blank" rel="noopener">Open Full Size</a>
+        </div>
+        <div class="img-wrap">
+          <img class="mockup-img" src="mockup-dashboard.jpg" alt="CryptBox Desktop GUI Dashboard Mockup" data-title="Desktop GUI — Dashboard &amp; Pooled Storage" />
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">3. Desktop GUI — Cloud Accounts &amp; Multi-Device Pairing</h2>
+            <p class="card-desc">rclone union + crypt pipeline strip, account controls, Add Cloud Account form, and Argon2id + AES-256-GCM bundle export/import.</p>
+          </div>
+          <a class="full-link" href="mockup-accounts.jpg" target="_blank" rel="noopener">Open Full Size</a>
+        </div>
+        <div class="img-wrap">
+          <img class="mockup-img" src="mockup-accounts.jpg" alt="CryptBox Cloud Accounts and Multi-Device Pairing Mockup" data-title="Desktop GUI — Cloud Accounts &amp; Multi-Device Pairing" />
+        </div>
+      </section>
+    </main>
+
+    <p class="hint">Tip: Pinch to zoom on mobile, or click the image inside the lightbox to toggle 100% actual size.</p>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Mockup preview">
+    <div class="lightbox-bar">
+      <span id="lightbox-title"></span>
+      <div style="display:flex; gap:8px;">
+        <a class="full-link" id="lightbox-raw" href="#" target="_blank" rel="noopener">Raw Image</a>
+        <button class="lightbox-close" id="lightbox-close" type="button">Close</button>
+      </div>
+    </div>
+    <div class="lightbox-scroll">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbTitle = document.getElementById("lightbox-title");
+    const lbRaw = document.getElementById("lightbox-raw");
+    const lbClose = document.getElementById("lightbox-close");
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lbImg.classList.remove("actual-size");
+      lbImg.src = "";
+    }
+
+    document.querySelectorAll(".mockup-img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbImg.classList.remove("actual-size");
+        lbTitle.textContent = img.dataset.title || img.alt;
+        lbRaw.href = img.src;
+        lightbox.classList.add("open");
+      });
+    });
+
+    lbImg.addEventListener("click", (e) => {
+      e.stopPropagation();
+      lbImg.classList.toggle("actual-size");
+    });
+
+    lbClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>

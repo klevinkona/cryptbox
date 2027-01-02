@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=CryptBox Tray
+Comment=CryptBox system tray status indicator
+Exec=/usr/bin/cryptbox tray
+Icon=cryptbox
+Terminal=false
+X-GNOME-Autostart-enabled=true

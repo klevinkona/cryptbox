@@ -1,0 +1,25 @@
+[package]
+name = "cryptbox_jni"
+version = "1.4.0"
+edition = "2024"
+license = "MIT"
+
+[lib]
+name = "cryptbox_jni"
+crate-type = ["cdylib"]
+
+[dependencies]
+cryptbox = { path = "../..", default-features = false }
+jni = "0.21"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+anyhow = "1.0"
+rqrr = { version = "0.12", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+qrcode = { version = "0.14", default-features = false }
+
+[profile.release]
+lto = "thin"
+strip = true
+codegen-units = 1

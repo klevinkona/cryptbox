@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="nv_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <!-- Nordic Vault Royal-Indigo -> Cyan-Teal rounded squircle -->
+  <rect x="16" y="16" width="480" height="480" rx="110" fill="url(#nv_grad)"/>
+  <!-- White Cloud Vault silhouette -->
+  <path d="M172 346 H344 C382 346 410 318 410 282 C410 250 388 224 358 218 C348 168 304 134 252 134 C194 134 148 178 144 234 C116 242 98 266 98 294 C98 324 122 346 154 346 Z"
+        fill="#FFFFFF"/>
+  <!-- Deep-indigo padlock keyhole -->
+  <circle cx="256" cy="260" r="22" fill="#1E3A8A"/>
+  <rect x="245" y="268" width="22" height="44" rx="8" fill="#1E3A8A"/>
+  <!-- Emerald security dot -->
+  <circle cx="368" cy="154" r="28" fill="#34D399"/>
+</svg>

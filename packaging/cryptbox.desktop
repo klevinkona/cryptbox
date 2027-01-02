@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=CryptBox
+GenericName=Encrypted Cloud Sync
+Comment=Open-source encrypted multi-account cloud storage powered by rclone
+Exec=/usr/bin/cryptbox gui
+Icon=cryptbox
+Terminal=false
+Categories=Network;FileTransfer;Utility;
+Keywords=dropbox;rclone;cloud;sync;encrypted;mega;vault;
+StartupNotify=true
+StartupWMClass=cryptbox
